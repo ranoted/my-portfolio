@@ -496,20 +496,20 @@ body { font-family: var(--font-sans); }
             </div>
 
             <!-- Stats -->
-            <div class="grid grid-cols-3 gap-6 mt-12 animate-slide-up animate-delay-400">
-              <div class="text-center p-4 rounded-xl bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border hover:border-primary-300 dark:hover:border-primary-700 transition-all duration-300 group glass shimmer">
-                <div class="text-3xl sm:text-4xl font-bold text-gradient mb-1" x-text="stats.projects"></div>
-                <div class="text-sm text-gray-500 dark:text-gray-400" x-text="t('statsProjects')"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mt-10 animate-slide-up animate-delay-400">
+              <div class="text-center p-4 sm:p-5 rounded-xl bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border hover:border-primary-300 dark:hover:border-primary-700 transition-all duration-300 group glass shimmer">
+                <div class="text-2xl sm:text-3xl lg:text-4xl font-bold text-gradient mb-1" x-text="stats.projects"></div>
+                <div class="text-xs sm:text-sm text-gray-500 dark:text-gray-400" x-text="t('statsProjects')"></div>
                 <div class="w-px h-px bg-primary-500 mt-2 mx-auto group-hover:w-12 transition-all duration-500"></div>
               </div>
-              <div class="text-center p-4 rounded-xl bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border hover:border-primary-300 dark:hover:border-primary-700 transition-all duration-300 group glass shimmer" style="transition-delay: 100ms;">
-                <div class="text-3xl sm:text-4xl font-bold text-gradient mb-1" x-text="stats.experience"></div>
-                <div class="text-sm text-gray-500 dark:text-gray-400" x-text="t('statsExperience')"></div>
+              <div class="text-center p-4 sm:p-5 rounded-xl bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border hover:border-primary-300 dark:hover:border-primary-700 transition-all duration-300 group glass shimmer" style="transition-delay: 100ms;">
+                <div class="text-2xl sm:text-3xl lg:text-4xl font-bold text-gradient mb-1" x-text="stats.experience"></div>
+                <div class="text-xs sm:text-sm text-gray-500 dark:text-gray-400" x-text="t('statsExperience')"></div>
                 <div class="w-px h-px bg-primary-500 mt-2 mx-auto group-hover:w-12 transition-all duration-500"></div>
               </div>
-              <div class="text-center p-4 rounded-xl bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border hover:border-primary-300 dark:hover:border-primary-700 transition-all duration-300 group glass shimmer" style="transition-delay: 200ms;">
-                <div class="text-3xl sm:text-4xl font-bold text-gradient mb-1" x-text="stats.clients"></div>
-                <div class="text-sm text-gray-500 dark:text-gray-400" x-text="t('statsClients')"></div>
+              <div class="text-center p-4 sm:p-5 rounded-xl bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border hover:border-primary-300 dark:hover:border-primary-700 transition-all duration-300 group glass shimmer" style="transition-delay: 200ms;">
+                <div class="text-2xl sm:text-3xl lg:text-4xl font-bold text-gradient mb-1" x-text="stats.clients"></div>
+                <div class="text-xs sm:text-sm text-gray-500 dark:text-gray-400" x-text="t('statsClients')"></div>
                 <div class="w-px h-px bg-primary-500 mt-2 mx-auto group-hover:w-12 transition-all duration-500"></div>
               </div>
             </div>
@@ -536,9 +536,9 @@ body { font-family: var(--font-sans); }
 <span class="text-gray-400">}</span></code>
                   </pre>
                 </div>
-                <div class="relative text-center p-8 z-10">
-                  <div class="inline-flex items-center justify-center w-24 h-24 rounded-2xl bg-gradient-to-br from-primary-500 to-primary-600 mb-6 shadow-lg shadow-primary-500/30 animate-float float-medium">
-                    <i class="fas fa-code text-3xl text-white"></i>
+                <div class="relative text-center p-6 sm:p-8 z-10">
+                  <div class="inline-flex items-center justify-center w-20 sm:w-24 h-20 sm:h-24 rounded-2xl bg-gradient-to-br from-primary-500 to-primary-600 mb-6 shadow-lg shadow-primary-500/30 animate-float float-medium">
+                    <i class="fas fa-code text-2xl sm:text-3xl text-white"></i>
                   </div>
                   <div class="mt-6 space-y-3">
                     <div class="h-3 bg-primary-500/30 rounded-full overflow-hidden w-3/4 mx-auto">
@@ -754,10 +754,10 @@ body { font-family: var(--font-sans); }
         </div>
 
         <!-- Filtros -->
-        <div class="flex flex-wrap justify-center gap-3 mb-12 reveal" style="transition-delay: 100ms;" role="tablist" aria-label="Filtrar proyectos por categoría">
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12 reveal" style="transition-delay: 100ms;" role="tablist" aria-label="Filtrar proyectos por categoría">
           <template x-for="(filter, index) in projectFilters" :key="filter.value">
             <button @click="activeFilter = filter.value" :aria-selected="activeFilter === filter.value" role="tab"
-              class="px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-dark-bg magnetic"
+              class="px-4 sm:px-5 py-2 rounded-full text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-dark-bg magnetic whitespace-nowrap"
               :class="activeFilter === filter.value
                 ? 'bg-primary-500 text-white shadow-lg shadow-primary-500/25'
                 : 'bg-gray-100 dark:bg-dark-card text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 border border-gray-200 dark:border-dark-border glass'">
@@ -851,7 +851,7 @@ body { font-family: var(--font-sans); }
                 <span class="text-sm text-gray-500 dark:text-gray-400 font-medium" x-text="category.skills.length + ' ' + t('skillsTechnologies')"></span>
               </div>
 
-              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4">
                 <template x-for="(skill, skillIndex) in category.skills" :key="skill.name">
                   <div class="skill-card group relative p-5 rounded-xl bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border hover:shadow-lg hover:shadow-primary-500/10 glass shimmer reveal-scale cursor-default" style="transition-delay: calc(var(--si) * 50ms);" x-bind:style="{ '--si': skillIndex }">
                     <!-- Icono de la tecnología -->
@@ -909,18 +909,18 @@ body { font-family: var(--font-sans); }
 
         <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
           <!-- Información de contacto -->
-          <div class="space-y-8">
-            <div class="p-6 rounded-2xl bg-gray-50 dark:bg-dark-card border border-gray-200 dark:border-dark-border glass shimmer reveal-left">
-              <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2" x-text="t('contactInfoTitle')"></h3>
-              <div class="space-y-4">
+          <div class="space-y-6">
+            <div class="p-4 sm:p-6 rounded-2xl bg-gray-50 dark:bg-dark-card border border-gray-200 dark:border-dark-border glass shimmer reveal-left">
+              <h3 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-4 sm:mb-6 flex items-center gap-2" x-text="t('contactInfoTitle')"></h3>
+              <div class="space-y-3">
                 <template x-for="(item, index) in contactInfo" :key="item.label">
-                  <a :href="item.href" class="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-700 hover:shadow-lg transition-all duration-300 group magnetic" target="_blank" rel="noopener noreferrer" :aria-label="item.label + ': ' + item.value">
-                    <div class="w-12 h-12 rounded-xl bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center flex-shrink-0 group-hover:bg-primary-500 group-hover:text-white transition-colors">
-                      <i class="fas fa-xl text-primary-500 group-hover:text-white transition-colors" :class="item.icon"></i>
+                  <a :href="item.href" class="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-700 hover:shadow-lg transition-all duration-300 group magnetic" target="_blank" rel="noopener noreferrer" :aria-label="item.label + ': ' + item.value">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center flex-shrink-0 group-hover:bg-primary-500 group-hover:text-white transition-colors">
+                      <i class="fas fa-lg sm:fa-xl text-primary-500 group-hover:text-white transition-colors" :class="item.icon"></i>
                     </div>
                     <div>
                       <p class="text-xs text-gray-500 dark:text-gray-400" x-text="item.label"></p>
-                      <p class="font-medium text-gray-900 dark:text-white group-hover:text-primary-500 dark:group-hover:text-primary-400 transition-colors" x-text="item.value"></p>
+                      <p class="font-medium text-gray-900 dark:text-white group-hover:text-primary-500 dark:group-hover:text-primary-400 transition-colors text-sm sm:base" x-text="item.value"></p>
                     </div>
                   </a>
                 </template>
@@ -928,36 +928,36 @@ body { font-family: var(--font-sans); }
             </div>
 
             <!-- Redes sociales -->
-            <div class="p-6 rounded-2xl bg-gray-50 dark:bg-dark-card border border-gray-200 dark:border-dark-border glass shimmer reveal-left" style="transition-delay: 100ms;">
-              <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2" x-text="t('contactSocialTitle')"></h3>
-              <div class="flex flex-wrap gap-3">
+            <div class="p-4 sm:p-6 rounded-2xl bg-gray-50 dark:bg-dark-card border border-gray-200 dark:border-dark-border glass shimmer reveal-left" style="transition-delay: 100ms;">
+              <h3 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-4 sm:mb-6 flex items-center gap-2" x-text="t('contactSocialTitle')"></h3>
+              <div class="flex flex-wrap gap-2 sm:gap-3">
                 <template x-for="(social, index) in socialLinks" :key="social.name">
-                  <a :href="social.url" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-primary-500 hover:text-white hover:border-primary-500 transition-all duration-300 group shadow-sm hover:shadow-lg magnetic" :aria-label="social.name">
-                    <i class="fab fa-xl" :class="social.icon"></i>
+                  <a :href="social.url" target="_blank" rel="noopener noreferrer" class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-primary-500 hover:text-white hover:border-primary-500 transition-all duration-300 group shadow-sm hover:shadow-lg magnetic" :aria-label="social.name">
+                    <i class="fab fa-lg sm:fa-xl" :class="social.icon"></i>
                   </a>
                 </template>
               </div>
             </div>
 
             <!-- Disponibilidad -->
-            <div class="p-6 rounded-2xl bg-primary-50 dark:bg-primary-900/20 border border-primary-200 dark:border-primary-800 glass shimmer reveal-left" style="transition-delay: 200ms;">
-              <div class="flex items-start gap-4">
-                <div class="w-12 h-12 rounded-xl bg-primary-500 flex items-center justify-center flex-shrink-0">
-                  <i class="fas fa-calendar-check text-white fa-xl"></i>
+            <div class="p-4 sm:p-6 rounded-2xl bg-primary-50 dark:bg-primary-900/20 border border-primary-200 dark:border-primary-800 glass shimmer reveal-left" style="transition-delay: 200ms;">
+              <div class="flex items-start gap-3 sm:gap-4">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-primary-500 flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-calendar-check text-white fa-lg sm:fa-xl"></i>
                 </div>
                 <div>
-                  <h3 class="font-bold text-gray-900 dark:text-white mb-1" x-text="t('contactAvailabilityTitle')"></h3>
-                  <p class="text-gray-600 dark:text-gray-300" x-text="t('contactAvailabilityDesc')"></p>
+                  <h3 class="font-bold text-gray-900 dark:text-white mb-1 text-base sm:text-lg" x-text="t('contactAvailabilityTitle')"></h3>
+                  <p class="text-gray-600 dark:text-gray-300 text-sm sm:base" x-text="t('contactAvailabilityDesc')"></p>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- Formulario de contacto -->
-          <div class="p-8 rounded-2xl bg-gray-50 dark:bg-dark-card border border-gray-200 dark:border-dark-border glass shimmer reveal-right">
-            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-6" x-text="t('contactFormTitle')"></h3>
+          <div class="p-4 sm:p-6 lg:p-8 rounded-2xl bg-gray-50 dark:bg-dark-card border border-gray-200 dark:border-dark-border glass shimmer reveal-right">
+            <h3 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-4 sm:mb-6" x-text="t('contactFormTitle')"></h3>
             <form @submit.prevent="submitForm" class="space-y-5" x-data="{ formStatus: '' }">
-              <div class="grid sm:grid-cols-2 gap-5">
+              <div class="grid sm:grid-cols-2 gap-4 sm:gap-5">
                 <div class="relative">
                   <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2" x-text="t('contactNameLabel')"></label>
                   <input type="text" id="name" name="name" required x-model="formData.name"
@@ -1063,10 +1063,10 @@ body { font-family: var(--font-sans); }
           <div class="reveal-right" style="transition-delay: 100ms;">
             <h4 class="font-semibold text-gray-900 dark:text-white mb-4" x-text="t('footerNewsletter')"></h4>
             <p class="text-gray-600 dark:text-gray-400 text-sm mb-4" x-text="t('footerNewsletterDesc')"></p>
-            <form @submit.prevent="subscribeNewsletter" class="flex gap-2" x-data="{ newsletterStatus: '' }">
+            <form @submit.prevent="subscribeNewsletter" class="flex flex-col sm:flex-row gap-2" x-data="{ newsletterStatus: '' }">
               <input type="email" required placeholder="tu@email.com"
                 class="flex-1 px-4 py-2.5 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all text-sm">
-              <button type="submit" class="btn-primary px-4 py-2.5 rounded-xl bg-primary-500 text-white font-semibold text-sm hover:bg-primary-600 transition-colors flex items-center gap-1 magnetic">
+              <button type="submit" class="btn-primary px-4 py-2.5 rounded-xl bg-primary-500 text-white font-semibold text-sm hover:bg-primary-600 transition-colors flex items-center justify-center gap-1 magnetic w-full sm:w-auto">
                 <i class="fas fa-paper-plane"></i>
               </button>
             </form>
