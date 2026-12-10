@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio personal - Desarrollador Full Stack">
+  <title>Portfolio | Desarrollador Full Stack</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Alpine.js para interactividad -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <!-- Iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS Config -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#fef7ee', 100: '#fdedd6', 200: '#fad9ad', 300: '#f6c075',
+              400: '#f1a03d', 500: '#ed8914', 600: '#de6d0d', 700: '#b84f0c',
+              800: '#943f10', 900: '#773511',
+            },
+            dark: { bg: '#0a0f1a', card: '#111827', border: '#1f2937' }
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          animation: {
+            'fade-in': 'fadeIn 0.6s ease-out forwards',
+            'slide-up': 'slideUp 0.6s ease-out forwards',
+            'slide-in-left': 'slideInLeft 0.6s ease-out forwards',
+            'slide-in-right': 'slideInRight 0.6s ease-out forwards',
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+            slideUp: { '0%': { opacity: '0', transform: 'translateY(30px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+            slideInLeft: { '0%': { opacity: '0', transform: 'translateX(-30px)' }, '100%': { opacity: '1', transform: 'translateX(0)' } },
+            slideInRight: { '0%': { opacity: '0', transform: 'translateX(30px)' }, '100%': { opacity: '1', transform: 'translateX(0)' } },
+            float: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-20px)' } },
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+/* ========================================
+   PORTFOLIO - STYLESHEET
+   ======================================== */
+
+/* ===== TAILWIND CONFIG (CSS Custom Properties) ===== */
+:root {
+  /* Primary Color Scale */
+  --color-primary-50: #fef7ee;
+  --color-primary-100: #fdedd6;
+  --color-primary-200: #fad9ad;
+  --color-primary-300: #f6c075;
+  --color-primary-400: #f1a03d;
+  --color-primary-500: #ed8914;
+  --color-primary-600: #de6d0d;
+  --color-primary-700: #b84f0c;
+  --color-primary-800: #943f10;
+  --color-primary-900: #773511;
+
+  /* Dark Mode Colors */
+  --color-dark-bg: #0a0f1a;
+  --color-dark-card: #111827;
+  --color-dark-border: #1f2937;
+
+  /* Font Family */
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  /* Animations */
+  --animate-fade-in: fadeIn 0.6s ease-out forwards;
+  --animate-slide-up: slideUp 0.6s ease-out forwards;
+  --animate-slide-in-left: slideInLeft 0.6s ease-out forwards;
+  --animate-slide-in-right: slideInRight 0.6s ease-out forwards;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes slideUp {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  0% { opacity: 0; transform: translateX(-30px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  0% { opacity: 0; transform: translateX(30px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+/* ===== BASE STYLES ===== */
+* { scroll-behavior: smooth; }
+html { scroll-padding-top: 80px; }
+body { font-family: var(--font-sans); }
+
+/* ===== ANIMATION DELAYS ===== */
+.animate-delay-100 { animation-delay: 100ms; }
+.animate-delay-200 { animation-delay: 200ms; }
+.animate-delay-300 { animation-delay: 300ms; }
+.animate-delay-400 { animation-delay: 400ms; }
+.animate-delay-500 { animation-delay: 500ms; }
+.animate-delay-600 { animation-delay: 600ms; }
+.animate-delay-700 { animation-delay: 700ms; }
+.animate-delay-800 { animation-delay: 800ms; }
+
+/* Initial opacity for entrance animations */
+[x-cloak] { display: none !important; }
+.animate-fade-in,
+.animate-slide-up,
+.animate-slide-in-left,
+.animate-slide-in-right {
+  opacity: 0;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--color-dark-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-primary-500); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-primary-400); }
+
+/* ===== ACCESSIBILITY ===== */
+*:focus-visible {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 2px;
+}
+
+/* ===== TEXT GRADIENTS ===== */
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-primary-500) 0%, var(--color-primary-400) 50%, var(--color-primary-200) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-dark {
+  background: linear-gradient(135deg, var(--color-primary-400) 0%, var(--color-primary-300) 50%, var(--color-primary-200) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===== NAVBAR HOVER EFFECT ===== */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-primary-500), var(--color-primary-400));
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after { width: 100%; }
+
+/* ===== PROJECT CARDS ===== */
+.project-card {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+.project-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 30px 60px -15px rgba(237, 137, 20, 0.3);
+}
+.project-card img { transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+.project-card:hover img { transform: scale(1.08); }
+
+/* ===== SKILL CARDS ===== */
+.skill-card {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.skill-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -12px rgba(237, 137, 20, 0.2);
+  border-color: var(--color-primary-500) !important;
+}
+.skill-card:hover .skill-icon { transform: scale(1.1) rotate(3deg); }
+.skill-icon { transition: transform 0.3s ease; }
+
+/* ===== SKILL TAGS ===== */
+.skill-tag {
+  transition: all 0.2s ease;
+}
+.skill-tag:hover {
+  transform: scale(1.05);
+  background: var(--color-primary-500) !important;
+  color: white !important;
+  border-color: var(--color-primary-500) !important;
+}
+
+/* ===== WHAT I DO CARDS ===== */
+.whatido-card {
+  transition: all 0.3s ease;
+}
+.whatido-card:hover {
+  border-color: var(--color-primary-500) !important;
+  box-shadow: 0 15px 30px -10px rgba(237, 137, 20, 0.15);
+}
+.whatido-card:hover .whatido-icon {
+  background: var(--color-primary-500) !important;
+  color: white !important;
+}
+
+/* ===== BUTTONS ===== */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--color-primary-600), var(--color-primary-700));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.btn-primary:hover::before { opacity: 1; }
+.btn-primary span { position: relative; z-index: 1; }
+
+.btn-secondary {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.btn-secondary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-primary-500);
+  transform: translateX(-101%);
+  transition: transform 0.3s ease;
+}
+.btn-secondary:hover::before { transform: translateX(0); }
+.btn-secondary span { position: relative; z-index: 1; }
+
+/* ===== FLOATING ELEMENTS ===== */
+.floating-btn { animation: var(--animate-float); }
+.float-slow { animation: float 8s ease-in-out infinite; }
+.float-medium { animation: float 6s ease-in-out infinite; }
+.float-fast { animation: float 4s ease-in-out infinite; }
+
+/* ===== GRADIENT BORDERS ===== */
+.gradient-border {
+  position: relative;
+  background: linear-gradient(white, white) padding-box,
+              linear-gradient(135deg, var(--color-primary-500), var(--color-primary-400)) border-box;
+  border: 1px solid transparent;
+}
+.dark .gradient-border {
+  background: linear-gradient(var(--color-dark-card), var(--color-dark-card)) padding-box,
+              linear-gradient(135deg, var(--color-primary-500), var(--color-primary-400)) border-box;
+}
+
+/* ===== GLASSMORPHISM ===== */
+.glass { background: rgba(255,255,255,0.7); backdrop-filter: blur(12px); }
+.dark .glass { background: rgba(17,24,39,0.7); }
+.glass-strong { background: rgba(255,255,255,0.85); backdrop-filter: blur(20px); }
+.dark .glass-strong { background: rgba(17,24,39,0.85); }
+
+/* ===== SHIMMER EFFECT ===== */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: shimmer 2s infinite;
+}
+.dark .shimmer::after { background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent); }
+@keyframes shimmer { 100% { left: 100%; } }
+
+/* ===== MAGNETIC BUTTONS ===== */
+.magnetic { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* ===== TEXT REVEAL ===== */
+.text-reveal {
+  overflow: hidden;
+  display: inline-block;
+}
+.text-reveal span {
+  display: inline-block;
+  transform: translateY(100%);
+  animation: textReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes textReveal { to { transform: translateY(0); } }
+
+/* ===== PARTICLES ===== */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(237, 137, 20, 0.1);
+  pointer-events: none;
+}
+
+/* ===== GRID PATTERN BACKGROUND ===== */
+.grid-pattern {
+  background-image:
+    linear-gradient(rgba(237,137,20,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(237,137,20,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.dark .grid-pattern {
+  background-image:
+    linear-gradient(rgba(237,137,20,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(237,137,20,0.05) 1px, transparent 1px);
+}
+
+/* ===== RADIAL GLOW ===== */
+.radial-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* ===== SCROLL REVEAL CLASSES ===== */
+.reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left { opacity: 0; transform: translateX(-40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right { opacity: 0; transform: translateX(40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+.reveal-scale { opacity: 0; transform: scale(0.9); transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.reveal-scale.visible { opacity: 1; transform: scale(1); }
+
+/* ===== CURSOR GLOW ===== */
+.cursor-glow {
+  position: fixed;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(237,137,20,0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s ease;
+}
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal, .reveal-left, .reveal-right, .reveal-scale { opacity: 1; transform: none; }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+  .fixed, .sticky, header, footer, button, form { display: none !important; }
+  body { background: white !important; color: black !important; }
+  a { text-decoration: none; color: black; }
+}
+  </style>
+</head>
+<body class="min-h-screen bg-white dark:bg-dark-bg text-gray-900 dark:text-gray-100 transition-colors duration-300" x-data="portfolio()" x-init="init()">
+  <!-- Partículas de fondo decorativas -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
+    <div class="particle w-4 h-4 top-1/4 left-1/10 animate-pulse-slow" style="animation-delay: 0s;"></div>
+    <div class="particle w-6 h-6 top-1/2 left-1/5 animate-float" style="animation-delay: 1s;"></div>
+    <div class="particle w-3 h-3 top-3/4 left-1/8 animate-pulse-slow" style="animation-delay: 2s;"></div>
+    <div class="particle w-5 h-5 top-1/5 right-1/6 animate-float" style="animation-delay: 0.5s;"></div>
+    <div class="particle w-4 h-4 top-2/3 right-1/10 animate-pulse-slow" style="animation-delay: 1.5s;"></div>
+    <div class="particle w-3 h-3 top-1/3 right-1/4 animate-float" style="animation-delay: 2.5s;"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-dark-bg/80 backdrop-blur-md border-b border-gray-200/50 dark:border-dark-border transition-colors duration-300">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Navegación principal">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2 text-xl font-bold text-gray-900 dark:text-white hover:text-primary-500 dark:hover:text-primary-400 transition-colors" aria-label="Ir al inicio">
+          <span class="text-gradient">VC</span>
+          <span class="hidden sm:block">Portfolio</span>
+        </a>
+
+        <!-- Menú desktop -->
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="#inicio" class="nav-link text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary-500 dark:hover:text-primary-400 transition-colors relative" x-ref="navInicio">@t(inicio)</a>
+          <a href="#sobre-mi" class="nav-link text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary-500 dark:hover:text-primary-400 transition-colors relative" x-ref="navSobreMi">@t(sobreMi)</a>
+          <a href="#proyectos" class="nav-link text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary-500 dark:hover:text-primary-400 transition-colors relative" x-ref="navProyectos">@t(proyectos)</a>
+          <a href="#habilidades" class="nav-link text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary-500 dark:hover:text-primary-400 transition-colors relative" x-ref="navHabilidades">@t(habilidades)</a>
+          <a href="#contacto" class="nav-link text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary-500 dark:hover:text-primary-400 transition-colors relative" x-ref="navContacto">@t(contacto)</a>
+        </div>
+
+        <!-- Controles derecha -->
+        <div class="flex items-center gap-4">
+          <!-- Selector de idioma -->
+          <div class="relative" x-data="{ open: false }">
+            <button @click="open = !open" @keydown.escape="open = false" @click.outside="open = false"
+              class="flex items-center gap-2 px-3 py-2 rounded-lg bg-gray-100 dark:bg-dark-card border border-gray-200 dark:border-dark-border text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500"
+              aria-label="Cambiar idioma" aria-expanded="false" aria-haspopup="listbox">
+              <span class="text-lg" x-text="currentLang === 'es' ? '🇪🇸' : '🇺🇸'"></span>
+              <span x-text="currentLang.toUpperCase()"></span>
+              <i class="fas fa-chevron-down text-xs transition-transform" :class="{ 'rotate-180': open }"></i>
+            </button>
+            <div x-show="open" x-transition:enter="transition ease-out duration-100" x-transition:enter-start="transform opacity-0 scale-95" x-transition:enter-end="transform opacity-100 scale-100" x-transition:leave="transition ease-in duration-75" x-transition:leave-start="transform opacity-100 scale-100" x-transition:leave-end="transform opacity-0 scale-95"
+              class="absolute right-0 mt-2 w-32 rounded-lg bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border shadow-lg py-1 z-50" role="listbox">
+              <button @click="setLang('es')" class="w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2" role="option">🇪🇸 Español</button>
+              <button @click="setLang('en')" class="w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2" role="option">🇺🇸 English</button>
+            </div>
+          </div>
+
+          <!-- Toggle tema -->
+          <button @click="toggleTheme" class="p-2 rounded-lg bg-gray-100 dark:bg-dark-card border border-gray-200 dark:border-dark-border text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500" aria-label="Cambiar tema" aria-pressed="false">
+            <i class="fas fa-sun text-lg dark:hidden"></i>
+            <i class="fas fa-moon text-lg hidden dark:block"></i>
+          </button>
+
+          <!-- Menú móvil -->
+          <button @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden p-2 rounded-lg bg-gray-100 dark:bg-dark-card border border-gray-200 dark:border-dark-border text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+            <i class="fas fa-bars text-xl" x-show="!mobileMenuOpen"></i>
+            <i class="fas fa-times text-xl" x-show="mobileMenuOpen"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menú móvil -->
+      <div id="mobile-menu" x-show="mobileMenuOpen" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 transform -translate-y-2" x-transition:enter-end="opacity-100 transform translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 transform translate-y-0" x-transition:leave-end="opacity-0 transform -translate-y-2"
+        class="lg:hidden overflow-hidden bg-white dark:bg-dark-bg border-t border-gray-200 dark:border-dark-border">
+        <div class="px-4 py-4 space-y-3">
+          <a href="#inicio" @click="mobileMenuOpen = false" class="block px-3 py-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-primary-500 dark:hover:text-primary-400 transition-colors font-medium" x-text="t('inicio')"></a>
+          <a href="#sobre-mi" @click="mobileMenuOpen = false" class="block px-3 py-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-primary-500 dark:hover:text-primary-400 transition-colors font-medium" x-text="t('sobreMi')"></a>
+          <a href="#proyectos" @click="mobileMenuOpen = false" class="block px-3 py-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-primary-500 dark:hover:text-primary-400 transition-colors font-medium" x-text="t('proyectos')"></a>
+          <a href="#habilidades" @click="mobileMenuOpen = false" class="block px-3 py-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-primary-500 dark:hover:text-primary-400 transition-colors font-medium" x-text="t('habilidades')"></a>
+          <a href="#contacto" @click="mobileMenuOpen = false" class="block px-3 py-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-primary-500 dark:hover:text-primary-400 transition-colors font-medium" x-text="t('contacto')"></a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="pt-16 lg:pt-20">
+    <!-- Hero Section -->
+    <section id="inicio" class="relative min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <!-- Grid pattern background -->
+      <div class="absolute inset-0 grid-pattern opacity-50" aria-hidden="true"></div>
+      <!-- Radial glows -->
+      <div class="radial-glow w-96 h-96 top-1/4 left-1/4 bg-primary-500/20" style="filter: blur(120px);" aria-hidden="true"></div>
+      <div class="radial-glow w-96 h-96 bottom-1/4 right-1/4 bg-primary-500/15" style="filter: blur(120px);" aria-hidden="true"></div>
+      <div class="radial-glow w-72 h-72 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary-500/10" style="filter: blur(100px);" aria-hidden="true"></div>
+
+      <div class="max-w-7xl mx-auto w-full relative z-10">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <!-- Texto Hero -->
+          <div class="text-center lg:text-left" x-show="loaded" x-transition:enter="transition ease-out duration-700" x-transition:enter-start="opacity-0 transform translate-y-10" x-transition:enter-end="opacity-100 transform translate-y-0">
+            <p class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-50 dark:bg-primary-900/30 border border-primary-200 dark:border-primary-800 text-primary-600 dark:text-primary-400 text-sm font-medium mb-6 animate-slide-up glass">
+              <i class="fas fa-code text-xs"></i>
+              <span x-text="t('heroBadge')"></span>
+            </p>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white leading-tight mb-6">
+              <span class="block text-reveal" style="animation-delay: 100ms;"><span x-text="t('heroGreeting')"></span></span>
+              <span class="block text-primary-500 dark:text-primary-400 text-reveal" style="animation-delay: 200ms;"><span x-text="t('heroName')"></span></span>
+              <span class="block text-primary-500 dark:text-primary-400 text-2xl sm:text-3xl lg:text-4xl font-medium mt-2 text-reveal" style="animation-delay: 300ms;"><span x-text="t('heroTitle')"></span></span>
+            </h1>
+
+            <p class="text-lg sm:text-xl text-gray-600 dark:text-gray-300 max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed animate-slide-up animate-delay-200" x-text="t('heroDescription')"></p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 animate-slide-up animate-delay-300">
+              <a href="#proyectos" class="btn-primary group w-full sm:w-auto px-8 py-4 rounded-xl bg-primary-500 text-white font-semibold text-base shadow-lg shadow-primary-500/25 hover:shadow-primary-500/40 flex items-center justify-center gap-2 magnetic">
+                <span x-text="t('heroCtaProjects')"></span>
+                <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+              </a>
+              <a href="#contacto" class="btn-secondary group w-full sm:w-auto px-8 py-4 rounded-xl bg-white dark:bg-dark-card border-2 border-gray-200 dark:border-dark-border text-gray-700 dark:text-gray-200 font-semibold text-base hover:border-primary-500 dark:hover:border-primary-400 hover:text-primary-500 dark:hover:text-primary-400 transition-all duration-300 flex items-center justify-center gap-2 magnetic">
+                <span x-text="t('heroCtaContact')"></span>
+                <i class="fas fa-paper-plane group-hover:translate-x-1 transition-transform"></i>
+              </a>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-3 gap-6 mt-12 animate-slide-up animate-delay-400">
+              <div class="text-center p-4 rounded-xl bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border hover:border-primary-300 dark:hover:border-primary-700 transition-all duration-300 group glass shimmer">
+                <div class="text-3xl sm:text-4xl font-bold text-gradient mb-1" x-text="stats.projects"></div>
+                <div class="text-sm text-gray-500 dark:text-gray-400" x-text="t('statsProjects')"></div>
+                <div class="w-px h-px bg-primary-500 mt-2 mx-auto group-hover:w-12 transition-all duration-500"></div>
+              </div>
+              <div class="text-center p-4 rounded-xl bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border hover:border-primary-300 dark:hover:border-primary-700 transition-all duration-300 group glass shimmer" style="transition-delay: 100ms;">
+                <div class="text-3xl sm:text-4xl font-bold text-gradient mb-1" x-text="stats.experience"></div>
+                <div class="text-sm text-gray-500 dark:text-gray-400" x-text="t('statsExperience')"></div>
+                <div class="w-px h-px bg-primary-500 mt-2 mx-auto group-hover:w-12 transition-all duration-500"></div>
+              </div>
+              <div class="text-center p-4 rounded-xl bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border hover:border-primary-300 dark:hover:border-primary-700 transition-all duration-300 group glass shimmer" style="transition-delay: 200ms;">
+                <div class="text-3xl sm:text-4xl font-bold text-gradient mb-1" x-text="stats.clients"></div>
+                <div class="text-sm text-gray-500 dark:text-gray-400" x-text="t('statsClients')"></div>
+                <div class="w-px h-px bg-primary-500 mt-2 mx-auto group-hover:w-12 transition-all duration-500"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual Hero -->
+          <div class="relative animate-fade-in animate-delay-200">
+            <div class="relative w-full max-w-md mx-auto">
+              <!-- Orbes decorativos mejorados -->
+              <div class="absolute -top-10 -right-10 w-72 h-72 bg-gradient-to-br from-primary-500/20 via-transparent to-primary-300/10 rounded-full blur-3xl animate-float float-slow"></div>
+              <div class="absolute -bottom-10 -left-10 w-72 h-72 bg-gradient-to-tr from-primary-500/10 via-transparent to-primary-400/10 rounded-full blur-3xl animate-float float-slow" style="animation-delay: 1s;"></div>
+              <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-gradient-to-r from-primary-500/5 to-transparent rounded-full blur-3xl animate-pulse-slow"></div>
+
+              <!-- Card principal con imagen/ilustración mejorada -->
+              <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-gray-100 dark:from-dark-card via-gray-50 dark:via-gray-900/50 to-gray-200 dark:to-gray-800 border border-gray-200 dark:border-dark-border shadow-2xl aspect-square flex items-center justify-center glass-strong group">
+                <!-- Código animado de fondo -->
+                <div class="absolute inset-0 opacity-10" aria-hidden="true">
+                  <pre class="text-primary-500 text-xs p-8 font-mono leading-relaxed" style="font-family: 'JetBrains Mono', monospace;">
+<code>{<span class="text-gray-400">
+  </span><span class="text-primary-400">developer</span><span class="text-gray-400">: </span><span class="text-primary-300">"Victor"</span><span class="text-gray-400">,
+  </span><span class="text-primary-400">stack</span><span class="text-gray-400">: [</span><span class="text-primary-300">"React"</span><span class="text-gray-400">, </span><span class="text-primary-300">"Node.js"</span><span class="text-gray-400">, </span><span class="text-primary-300">"TypeScript"</span><span class="text-gray-400">, </span><span class="text-primary-300">"PostgreSQL"</span><span class="text-gray-400">],
+  </span><span class="text-primary-400">focus</span><span class="text-gray-400">: </span><span class="text-primary-300">"Full Stack"</span><span class="text-gray-400">,
+  </span><span class="text-primary-400">build</span><span class="text-gray-400">: () </span><span class="text-primary-400">=></span><span class="text-gray-400"> </span><span class="text-primary-300">"🚀"</span>
+<span class="text-gray-400">}</span></code>
+                  </pre>
+                </div>
+                <div class="relative text-center p-8 z-10">
+                  <div class="inline-flex items-center justify-center w-24 h-24 rounded-2xl bg-gradient-to-br from-primary-500 to-primary-600 mb-6 shadow-lg shadow-primary-500/30 animate-float float-medium">
+                    <i class="fas fa-code text-3xl text-white"></i>
+                  </div>
+                  <div class="mt-6 space-y-3">
+                    <div class="h-3 bg-primary-500/30 rounded-full overflow-hidden w-3/4 mx-auto">
+                      <div class="h-full bg-gradient-to-r from-primary-500 to-primary-300 rounded-full animate-pulse" style="width: 75%;"></div>
+                    </div>
+                    <div class="h-3 bg-primary-500/30 rounded-full overflow-hidden w-1/2 mx-auto">
+                      <div class="h-full bg-gradient-to-r from-primary-500 to-primary-300 rounded-full animate-pulse" style="width: 60%; animation-delay: 0.5s;"></div>
+                    </div>
+                    <div class="h-3 bg-primary-500/30 rounded-full overflow-hidden w-5/6 mx-auto">
+                      <div class="h-full bg-gradient-to-r from-primary-500 to-primary-300 rounded-full animate-pulse" style="width: 80%; animation-delay: 1s;"></div>
+                    </div>
+                  </div>
+                  <!-- Tech pills -->
+                  <div class="mt-8 flex flex-wrap justify-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 text-xs font-medium border border-primary-200 dark:border-primary-800">React</span>
+                    <span class="px-3 py-1 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 text-xs font-medium border border-primary-200 dark:border-primary-800">Node.js</span>
+                    <span class="px-3 py-1 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 text-xs font-medium border border-primary-200 dark:border-primary-800">TypeScript</span>
+                    <span class="px-3 py-1 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 text-xs font-medium border border-primary-200 dark:border-primary-800">PostgreSQL</span>
+                    <span class="px-3 py-1 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 text-xs font-medium border border-primary-200 dark:border-primary-800">Docker</span>
+                    <span class="px-3 py-1 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 text-xs font-medium border border-primary-200 dark:border-primary-800">AWS</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Badges flotantes mejorados -->
+              <div class="absolute -top-4 -left-4 w-36 h-36 bg-white dark:bg-dark-card rounded-2xl border border-gray-200 dark:border-dark-border shadow-xl p-4 flex flex-col items-center justify-center text-center animate-float float-slow glass-strong group">
+                <div class="w-12 h-12 rounded-xl bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center mb-2 group-hover:bg-primary-500 group-hover:text-white transition-all duration-300">
+                  <i class="fas fa-layer-group text-2xl text-primary-500 group-hover:text-white transition-colors"></i>
+                </div>
+                <span class="text-xs font-semibold text-gray-700 dark:text-gray-200" x-text="t('heroBadgeFullstack')"></span>
+              </div>
+              <div class="absolute -top-4 -right-4 w-36 h-36 bg-white dark:bg-dark-card rounded-2xl border border-gray-200 dark:border-dark-border shadow-xl p-4 flex flex-col items-center justify-center text-center animate-float float-slow glass-strong group" style="animation-delay: 0.5s;">
+                <div class="w-12 h-12 rounded-xl bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center mb-2 group-hover:bg-primary-500 group-hover:text-white transition-all duration-300">
+                  <i class="fas fa-mobile-alt text-2xl text-primary-500 group-hover:text-white transition-colors"></i>
+                </div>
+                <span class="text-xs font-semibold text-gray-700 dark:text-gray-200" x-text="t('heroBadgeResponsive')"></span>
+              </div>
+              <div class="absolute bottom-4 -left-4 w-36 h-36 bg-white dark:bg-dark-card rounded-2xl border border-gray-200 dark:border-dark-border shadow-xl p-4 flex flex-col items-center justify-center text-center animate-float float-slow glass-strong group" style="animation-delay: 1s;">
+                <div class="w-12 h-12 rounded-xl bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center mb-2 group-hover:bg-primary-500 group-hover:text-white transition-all duration-300">
+                  <i class="fas fa-rocket text-2xl text-primary-500 group-hover:text-white transition-colors"></i>
+                </div>
+                <span class="text-xs font-semibold text-gray-700 dark:text-gray-200" x-text="t('heroBadgePerformance')"></span>
+              </div>
+              <div class="absolute bottom-4 -right-4 w-36 h-36 bg-white dark:bg-dark-card rounded-2xl border border-gray-200 dark:border-dark-border shadow-xl p-4 flex flex-col items-center justify-center text-center animate-float float-slow glass-strong group" style="animation-delay: 1.5s;">
+                <div class="w-12 h-12 rounded-xl bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center mb-2 group-hover:bg-primary-500 group-hover:text-white transition-all duration-300">
+                  <i class="fas fa-shield-alt text-2xl text-primary-500 group-hover:text-white transition-colors"></i>
+                </div>
+                <span class="text-xs font-semibold text-gray-700 dark:text-gray-200" x-text="t('heroBadgeSecure')"></span>
+              </div>
+
+              <!-- Floating code snippets -->
+              <div class="absolute top-1/4 left-1/4 w-20 h-20 bg-white/80 dark:bg-gray-900/80 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center justify-center text-primary-500 shadow-lg animate-float float-fast" style="animation-delay: 0.2s;" aria-hidden="true">
+                <i class="fas fa-brackets-curly text-xl"></i>
+              </div>
+              <div class="absolute top-1/3 right-1/5 w-16 h-16 bg-white/80 dark:bg-gray-900/80 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center justify-center text-primary-500 shadow-lg animate-float float-fast" style="animation-delay: 0.8s;" aria-hidden="true">
+                <i class="fas fa-terminal text-lg"></i>
+              </div>
+              <div class="absolute bottom-1/3 left-1/6 w-16 h-16 bg-white/80 dark:bg-gray-900/80 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center justify-center text-primary-500 shadow-lg animate-float float-fast" style="animation-delay: 1.2s;" aria-hidden="true">
+                <i class="fas fa-database text-lg"></i>
+              </div>
+              <div class="absolute bottom-1/4 right-1/4 w-20 h-20 bg-white/80 dark:bg-gray-900/80 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center justify-center text-primary-500 shadow-lg animate-float float-fast" style="animation-delay: 1.8s;" aria-hidden="true">
+                <i class="fas fa-cloud text-xl"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scroll indicator mejorado -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce" aria-hidden="true">
+          <a href="#sobre-mi" class="text-gray-400 dark:text-gray-500 hover:text-primary-500 dark:hover:text-primary-400 transition-colors group">
+            <div class="w-10 h-10 rounded-full border-2 border-gray-300 dark:border-gray-600 flex items-center justify-center group-hover:border-primary-500 dark:group-hover:border-primary-400 transition-colors">
+              <i class="fas fa-chevron-down text-xl"></i>
+            </div>
+            <span class="absolute bottom-[-28px] left-1/2 -translate-x-1/2 text-xs text-gray-400 dark:text-gray-500 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Scroll</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre Mí Section -->
+    <section id="sobre-mi" class="py-20 lg:py-32 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-dark-bg/50 relative">
+      <div class="absolute inset-0 grid-pattern opacity-30" aria-hidden="true"></div>
+      <div class="radial-glow w-96 h-96 top-0 left-1/4 bg-primary-500/10" style="filter: blur(100px);" aria-hidden="true"></div>
+      <div class="radial-glow w-96 h-96 bottom-0 right-1/4 bg-primary-500/10" style="filter: blur(100px);" aria-hidden="true"></div>
+
+      <div class="max-w-7xl mx-auto relative z-10">
+        <div class="text-center mb-16 reveal">
+          <div class="flex justify-center mb-4">
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-50 dark:bg-primary-900/30 border border-primary-200 dark:border-primary-800 text-primary-600 dark:text-primary-400 text-sm font-medium glass" x-text="t('aboutBadge')"></span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4 text-reveal"><span x-text="t('aboutTitle')"></span></h2>
+          <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto" x-text="t('aboutSubtitle')"></p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+          <!-- Texto sobre mí -->
+          <div class="space-y-6 reveal-left">
+            <div class="prose dark:prose-invert max-w-none">
+              <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4" x-text="t('aboutParagraph1')"></p>
+              <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4" x-text="t('aboutParagraph2')"></p>
+              <p class="text-gray-600 dark:text-gray-300 leading-relaxed" x-text="t('aboutParagraph3')"></p>
+            </div>
+
+            <!-- Información personal -->
+            <div class="grid grid-cols-2 gap-4 pt-6 border-t border-gray-200 dark:border-dark-border">
+              <div class="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border glass shimmer magnetic">
+                <div class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center">
+                  <i class="fas fa-map-marker-alt text-primary-500"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-500 dark:text-gray-400" x-text="t('aboutLocationLabel')"></p>
+                  <p class="font-medium text-gray-900 dark:text-white" x-text="t('aboutLocation')"></p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border glass shimmer magnetic" style="transition-delay: 50ms;">
+                <div class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center">
+                  <i class="fas fa-calendar-alt text-primary-500"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-500 dark:text-gray-400" x-text="t('aboutExperienceLabel')"></p>
+                  <p class="font-medium text-gray-900 dark:text-white" x-text="t('aboutExperience')"></p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border glass shimmer magnetic" style="transition-delay: 100ms;">
+                <div class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center">
+                  <i class="fas fa-briefcase text-primary-500"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-500 dark:text-gray-400" x-text="t('aboutRoleLabel')"></p>
+                  <p class="font-medium text-gray-900 dark:text-white" x-text="t('aboutRole')"></p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border glass shimmer magnetic" style="transition-delay: 150ms;">
+                <div class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center">
+                  <i class="fas fa-envelope text-primary-500"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-500 dark:text-gray-400" x-text="t('aboutEmailLabel')"></p>
+                  <p class="font-medium text-gray-900 dark:text-white text-sm" x-text="t('aboutEmail')"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Botones de acción -->
+            <div class="flex flex-wrap gap-4 pt-4">
+              <a href="#contacto" class="btn-primary px-6 py-3 rounded-xl bg-primary-500 text-white font-semibold shadow-lg shadow-primary-500/25 hover:shadow-primary-500/40 flex items-center gap-2 magnetic">
+                <i class="fas fa-paper-plane"></i>
+                <span x-text="t('aboutCtaContact')"></span>
+              </a>
+              <a href="#" class="btn-secondary px-6 py-3 rounded-xl bg-white dark:bg-dark-card border-2 border-gray-200 dark:border-dark-border text-gray-700 dark:text-gray-200 font-semibold hover:border-primary-500 dark:hover:border-primary-400 hover:text-primary-500 dark:hover:text-primary-400 transition-colors flex items-center gap-2 magnetic">
+                <i class="fas fa-download"></i>
+                <span x-text="t('aboutCtaCV')"></span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Lado derecho: Skills visuales / Timeline -->
+          <div class="space-y-8 reveal-right">
+            <!-- Lo que hago -->
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2" x-text="t('aboutWhatIDo')"></h3>
+              <div class="space-y-4" x-data="{ expanded: 0 }">
+                <template x-for="(item, index) in whatIDo" :key="item.title">
+                  <div class="whatido-card group p-5 rounded-xl bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border glass shimmer cursor-pointer" @click="expanded = expanded === index ? -1 : index">
+                    <div class="flex items-start gap-4">
+                      <div class="whatido-icon w-12 h-12 rounded-xl bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center flex-shrink-0 transition-all duration-300">
+                        <i class="fas fa-2xl" :class="item.icon" :class="{ 'text-primary-500': expanded !== index, 'text-white': expanded === index }"></i>
+                      </div>
+                      <div class="flex-1">
+                        <h4 class="font-semibold text-gray-900 dark:text-white mb-1" x-text="item.title"></h4>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm" x-text="item.shortDesc"></p>
+                        <div x-show="expanded === index" x-transition class="mt-3 pt-3 border-t border-gray-100 dark:border-dark-border">
+                          <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed" x-text="item.fullDesc"></p>
+                        </div>
+                      </div>
+                      <i class="fas fa-chevron-down text-gray-400 transition-transform" :class="{ 'rotate-180': expanded === index }"></i>
+                    </div>
+                  </div>
+                </template>
+              </div>
+            </div>
+
+            <!-- Tech Stack favorito -->
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2" x-text="t('aboutFavoriteStack')"></h3>
+              <div class="flex flex-wrap gap-3" x-data="{ currentStack: 0 }">
+                <template x-for="(tech, index) in favoriteStack" :key="tech">
+                  <span class="skill-tag px-4 py-2 rounded-full bg-gray-100 dark:bg-dark-card border border-gray-200 dark:border-dark-border text-gray-700 dark:text-gray-200 text-sm font-medium cursor-default magnetic" :class="{ 'bg-primary-500 text-white border-primary-500': currentStack === index }" @click="currentStack = index" x-text="tech"></span>
+                </template>
+              </div>
+              <div class="mt-4 h-8 glass p-3 rounded-xl bg-gray-50 dark:bg-gray-800/50" x-show="favoriteStackDescriptions[currentStack]" x-transition>
+                <p class="text-gray-600 dark:text-gray-300 text-sm" x-text="favoriteStackDescriptions[currentStack]"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyectos Section -->
+    <section id="proyectos" class="py-20 lg:py-32 px-4 sm:px-6 lg:px-8 bg-white dark:bg-dark-bg relative">
+      <!-- Grid pattern -->
+      <div class="absolute inset-0 grid-pattern opacity-30" aria-hidden="true"></div>
+      <div class="radial-glow w-96 h-96 top-0 left-1/2 -translate-x-1/2 bg-primary-500/10" style="filter: blur(100px);" aria-hidden="true"></div>
+
+      <div class="max-w-7xl mx-auto relative z-10">
+        <div class="text-center mb-12 reveal">
+          <div class="flex justify-center mb-4">
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-50 dark:bg-primary-900/30 border border-primary-200 dark:border-primary-800 text-primary-600 dark:text-primary-400 text-sm font-medium glass" x-text="t('projectsBadge')"></span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4 text-reveal"><span x-text="t('projectsTitle')"></span></h2>
+          <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto" x-text="t('projectsSubtitle')"></p>
+        </div>
+
+        <!-- Filtros -->
+        <div class="flex flex-wrap justify-center gap-3 mb-12 reveal" style="transition-delay: 100ms;" role="tablist" aria-label="Filtrar proyectos por categoría">
+          <template x-for="(filter, index) in projectFilters" :key="filter.value">
+            <button @click="activeFilter = filter.value" :aria-selected="activeFilter === filter.value" role="tab"
+              class="px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-dark-bg magnetic"
+              :class="activeFilter === filter.value
+                ? 'bg-primary-500 text-white shadow-lg shadow-primary-500/25'
+                : 'bg-gray-100 dark:bg-dark-card text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 border border-gray-200 dark:border-dark-border glass'">
+              <span x-text="filter.label"></span>
+            </button>
+          </template>
+        </div>
+
+        <!-- Grid de proyectos -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" x-data="{ projects: filteredProjects }" x-init="projects = filteredProjects">
+          <template x-for="(project, index) in filteredProjects" :key="project.id">
+            <article class="project-card group relative overflow-hidden rounded-2xl bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border glass shimmer reveal-scale" style="transition-delay: calc(var(--i, 0) * 100ms);" x-bind:style="{ '--i': index }">
+              <!-- Imagen del proyecto -->
+              <div class="relative aspect-video overflow-hidden">
+                <img :src="project.image" :alt="project.title" loading="lazy" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+
+                <!-- Overlay con enlaces -->
+                <div class="absolute inset-0 flex items-end p-6 transform translate-y-6 group-hover:translate-y-0 transition-transform duration-300">
+                  <div class="w-full flex items-center justify-between">
+                    <div class="flex gap-3">
+                      <a :href="project.liveUrl" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-xl bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm flex items-center justify-center text-gray-900 dark:text-white hover:bg-primary-500 hover:text-white transition-all duration-200 shadow-lg magnetic" :aria-label="t('projectViewLive') + ' ' + project.title">
+                        <i class="fas fa-external-link-alt"></i>
+                      </a>
+                      <a :href="project.codeUrl" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-xl bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm flex items-center justify-center text-gray-900 dark:text-white hover:bg-primary-500 hover:text-white transition-all duration-200 shadow-lg magnetic" :aria-label="t('projectViewCode') + ' ' + project.title">
+                        <i class="fas fa-code"></i>
+                      </a>
+                    </div>
+                    <span class="px-3 py-1.5 rounded-full bg-primary-500 text-white text-xs font-medium" x-text="project.category"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Contenido del proyecto -->
+              <div class="p-6">
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                  <template x-for="tech in project.tech.slice(0, 4)" :key="tech">
+                    <span class="px-2.5 py-1 rounded bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 text-xs font-medium border border-primary-200 dark:border-primary-800" x-text="tech"></span>
+                  </template>
+                  <template x-if="project.tech.length > 4">
+                    <span class="px-2.5 py-1 rounded bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 text-xs font-medium" x-text="'+' + (project.tech.length - 4)"></span>
+                  </template>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-primary-500 dark:group-hover:text-primary-400 transition-colors" x-text="project.title"></h3>
+                <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4 line-clamp-2" x-text="project.description"></p>
+                <div class="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400 pt-4 border-t border-gray-100 dark:border-gray-800">
+                  <span class="flex items-center gap-1" x-text="project.year"></span>
+                  <span class="w-px h-4 bg-gray-200 dark:bg-gray-700"></span>
+                  <span x-text="project.type"></span>
+                </div>
+              </div>
+            </article>
+          </template>
+        </div>
+
+        <!-- Ver más -->
+        <div class="text-center mt-12 reveal" x-show="filteredProjects.length === allProjects.length">
+          <button @click="loadMoreProjects" class="btn-secondary px-8 py-4 rounded-xl bg-white dark:bg-dark-card border-2 border-gray-200 dark:border-dark-border text-gray-700 dark:text-gray-200 font-semibold hover:border-primary-500 dark:hover:border-primary-400 hover:text-primary-500 dark:hover:text-primary-400 transition-colors flex items-center gap-2 mx-auto magnetic">
+            <span x-text="t('projectsLoadMore')"></span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Habilidades Section -->
+    <section id="habilidades" class="py-20 lg:py-32 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-dark-bg/50 relative">
+      <div class="absolute inset-0 grid-pattern opacity-30" aria-hidden="true"></div>
+      <div class="radial-glow w-96 h-96 bottom-0 right-1/4 bg-primary-500/10" style="filter: blur(100px);" aria-hidden="true"></div>
+
+      <div class="max-w-7xl mx-auto relative z-10">
+        <div class="text-center mb-16 reveal">
+          <div class="flex justify-center mb-4">
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-50 dark:bg-primary-900/30 border border-primary-200 dark:border-primary-800 text-primary-600 dark:text-primary-400 text-sm font-medium glass" x-text="t('skillsBadge')"></span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4 text-reveal"><span x-text="t('skillsTitle')"></span></h2>
+          <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto" x-text="t('skillsSubtitle')"></p>
+        </div>
+
+        <!-- Categorías de habilidades -->
+        <div class="space-y-12">
+          <template x-for="(category, catIndex) in skillCategories" :key="category.name">
+            <div class="reveal-left" style="transition-delay: calc(var(--cat) * 150ms);" x-bind:style="{ '--cat': catIndex }">
+              <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-3">
+                  <span class="w-12 h-12 rounded-xl bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center glass">
+                    <i class="fas fa-2xl text-primary-500" :class="category.icon"></i>
+                  </span>
+                  <span x-text="category.name"></span>
+                </h3>
+                <span class="text-sm text-gray-500 dark:text-gray-400 font-medium" x-text="category.skills.length + ' ' + t('skillsTechnologies')"></span>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                <template x-for="(skill, skillIndex) in category.skills" :key="skill.name">
+                  <div class="skill-card group relative p-5 rounded-xl bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border hover:shadow-lg hover:shadow-primary-500/10 glass shimmer reveal-scale cursor-default" style="transition-delay: calc(var(--si) * 50ms);" x-bind:style="{ '--si': skillIndex }">
+                    <!-- Icono de la tecnología -->
+                    <div class="skill-icon w-12 h-12 rounded-xl flex items-center justify-center mb-3" :style="{ background: skill.color + '20' }">
+                      <img :src="skill.icon" :alt="skill.name" class="w-6 h-6" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                      <i class="fas fa-2xl" :class="skill.fallbackIcon" :style="{ color: skill.color }" style="display: none;"></i>
+                    </div>
+                    <h4 class="font-semibold text-gray-900 dark:text-white text-sm mb-1" x-text="skill.name"></h4>
+                    <div class="w-full h-2 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
+                      <div class="h-full rounded-full transition-all duration-1000 ease-out" :style="{ width: skill.level + '%', background: 'linear-gradient(90deg, ' + skill.color + ', ' + skill.color + 'CC)' }"></div>
+                    </div>
+                    <!-- Tooltip con nivel -->
+                    <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-1.5 rounded bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                      <span x-text="skill.level + '%'"></span>
+                    </div>
+                  </div>
+                </template>
+              </div>
+            </div>
+          </template>
+        </div>
+
+        <!-- Certificaciones / Cursos destacados -->
+        <div class="mt-16 pt-16 border-t border-gray-200 dark:border-dark-border reveal">
+          <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-8 text-center" x-text="t('skillsCertifications')"></h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <template x-for="(cert, index) in certifications" :key="cert.name">
+              <div class="p-6 rounded-2xl bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border hover:border-primary-300 dark:hover:border-primary-700 hover:shadow-xl transition-all duration-300 text-center glass shimmer reveal-scale magnetic" style="transition-delay: calc(var(--ci) * 150ms);" x-bind:style="{ '--ci': index }">
+                <div class="w-16 h-16 rounded-xl bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center mx-auto mb-4 glass">
+                  <i class="fas fa-3xl text-primary-500" :class="cert.icon"></i>
+                </div>
+                <h4 class="font-semibold text-gray-900 dark:text-white mb-1" x-text="cert.name"></h4>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mb-3" x-text="cert.issuer"></p>
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 text-xs font-medium border border-primary-200 dark:border-primary-800" x-text="cert.year"></span>
+              </div>
+            </template>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto Section -->
+    <section id="contacto" class="py-20 lg:py-32 px-4 sm:px-6 lg:px-8 bg-white dark:bg-dark-bg relative">
+      <div class="absolute inset-0 grid-pattern opacity-30" aria-hidden="true"></div>
+      <div class="radial-glow w-96 h-96 top-0 right-1/4 bg-primary-500/10" style="filter: blur(100px);" aria-hidden="true"></div>
+
+      <div class="max-w-7xl mx-auto relative z-10">
+        <div class="text-center mb-12 reveal">
+          <div class="flex justify-center mb-4">
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-50 dark:bg-primary-900/30 border border-primary-200 dark:border-primary-800 text-primary-600 dark:text-primary-400 text-sm font-medium glass" x-text="t('contactBadge')"></span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4 text-reveal"><span x-text="t('contactTitle')"></span></h2>
+          <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto" x-text="t('contactSubtitle')"></p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
+          <!-- Información de contacto -->
+          <div class="space-y-8">
+            <div class="p-6 rounded-2xl bg-gray-50 dark:bg-dark-card border border-gray-200 dark:border-dark-border glass shimmer reveal-left">
+              <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2" x-text="t('contactInfoTitle')"></h3>
+              <div class="space-y-4">
+                <template x-for="(item, index) in contactInfo" :key="item.label">
+                  <a :href="item.href" class="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-700 hover:shadow-lg transition-all duration-300 group magnetic" target="_blank" rel="noopener noreferrer" :aria-label="item.label + ': ' + item.value">
+                    <div class="w-12 h-12 rounded-xl bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center flex-shrink-0 group-hover:bg-primary-500 group-hover:text-white transition-colors">
+                      <i class="fas fa-xl text-primary-500 group-hover:text-white transition-colors" :class="item.icon"></i>
+                    </div>
+                    <div>
+                      <p class="text-xs text-gray-500 dark:text-gray-400" x-text="item.label"></p>
+                      <p class="font-medium text-gray-900 dark:text-white group-hover:text-primary-500 dark:group-hover:text-primary-400 transition-colors" x-text="item.value"></p>
+                    </div>
+                  </a>
+                </template>
+              </div>
+            </div>
+
+            <!-- Redes sociales -->
+            <div class="p-6 rounded-2xl bg-gray-50 dark:bg-dark-card border border-gray-200 dark:border-dark-border glass shimmer reveal-left" style="transition-delay: 100ms;">
+              <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2" x-text="t('contactSocialTitle')"></h3>
+              <div class="flex flex-wrap gap-3">
+                <template x-for="(social, index) in socialLinks" :key="social.name">
+                  <a :href="social.url" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-primary-500 hover:text-white hover:border-primary-500 transition-all duration-300 group shadow-sm hover:shadow-lg magnetic" :aria-label="social.name">
+                    <i class="fab fa-xl" :class="social.icon"></i>
+                  </a>
+                </template>
+              </div>
+            </div>
+
+            <!-- Disponibilidad -->
+            <div class="p-6 rounded-2xl bg-primary-50 dark:bg-primary-900/20 border border-primary-200 dark:border-primary-800 glass shimmer reveal-left" style="transition-delay: 200ms;">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-primary-500 flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-calendar-check text-white fa-xl"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-gray-900 dark:text-white mb-1" x-text="t('contactAvailabilityTitle')"></h3>
+                  <p class="text-gray-600 dark:text-gray-300" x-text="t('contactAvailabilityDesc')"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulario de contacto -->
+          <div class="p-8 rounded-2xl bg-gray-50 dark:bg-dark-card border border-gray-200 dark:border-dark-border glass shimmer reveal-right">
+            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-6" x-text="t('contactFormTitle')"></h3>
+            <form @submit.prevent="submitForm" class="space-y-5" x-data="{ formStatus: '' }">
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div class="relative">
+                  <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2" x-text="t('contactNameLabel')"></label>
+                  <input type="text" id="name" name="name" required x-model="formData.name"
+                    class="w-full px-4 py-3 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
+                    :placeholder="t('contactNamePlaceholder')">
+                  <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-500 transition-all duration-300" x-ref="nameLine"></div>
+                </div>
+                <div class="relative">
+                  <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2" x-text="t('contactEmailLabel')"></label>
+                  <input type="email" id="email" name="email" required x-model="formData.email"
+                    class="w-full px-4 py-3 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
+                    :placeholder="t('contactEmailPlaceholder')">
+                  <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-500 transition-all duration-300" x-ref="emailLine"></div>
+                </div>
+              </div>
+              <div class="relative">
+                <label for="subject" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2" x-text="t('contactSubjectLabel')"></label>
+                <select id="subject" name="subject" required x-model="formData.subject"
+                  class="w-full px-4 py-3 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all appearance-none bg-no-repeat bg-right pr-10"
+                  style="background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E\"); background-size: 1.5rem;">
+                  <option value="" disabled :selected="!formData.subject" x-text="t('contactSubjectPlaceholder')"></option>
+                  <option value="project" x-text="t('contactSubjectProject')"></option>
+                  <option value="collaboration" x-text="t('contactSubjectCollaboration')"></option>
+                  <option value="job" x-text="t('contactSubjectJob')"></option>
+                  <option value="other" x-text="t('contactSubjectOther')"></option>
+                </select>
+              </div>
+              <div class="relative">
+                <label for="message" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2" x-text="t('contactMessageLabel')"></label>
+                <textarea id="message" name="message" rows="5" required x-model="formData.message"
+                  class="w-full px-4 py-3 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all resize-none"
+                  :placeholder="t('contactMessagePlaceholder')"></textarea>
+              </div>
+              <button type="submit" :disabled="submitting"
+                class="btn-primary w-full px-6 py-4 rounded-xl bg-primary-500 text-white font-semibold shadow-lg shadow-primary-500/25 hover:shadow-primary-500/40 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 magnetic">
+                <template x-if="!submitting">
+                  <span x-text="t('contactSubmit')"></span>
+                  <i class="fas fa-paper-plane"></i>
+                </template>
+                <template x-if="submitting">
+                  <i class="fas fa-spinner fa-spin"></i>
+                  <span x-text="t('contactSubmitting')"></span>
+                </template>
+              </button>
+              <div x-show="formStatus" x-transition class="mt-4 p-4 rounded-xl text-sm text-center" :class="formStatus === 'success' ? 'bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-300 border border-green-200 dark:border-green-800' : 'bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800'">
+                <span x-text="formStatus === 'success' ? t('contactSuccess') : t('contactError')"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-50 dark:bg-dark-card border-t border-gray-200 dark:border-dark-border py-16 px-4 sm:px-6 lg:px-8 relative">
+      <div class="absolute inset-0 grid-pattern opacity-20" aria-hidden="true"></div>
+      <div class="radial-glow w-96 h-96 top-0 left-1/2 -translate-x-1/2 bg-primary-500/5" style="filter: blur(100px);" aria-hidden="true"></div>
+
+      <div class="max-w-7xl mx-auto relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+          <!-- Marca -->
+          <div class="md:col-span-1 reveal">
+            <a href="#" class="flex items-center gap-2 text-xl font-bold text-gray-900 dark:text-white mb-4">
+              <span class="text-gradient">VC</span>
+              <span>Portfolio</span>
+            </a>
+            <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-6" x-text="t('footerDescription')"></p>
+            <div class="flex gap-3">
+              <template x-for="(social, index) in socialLinks" :key="social.name">
+                <a :href="social.url" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-500 hover:text-white transition-all duration-300 group magnetic" :aria-label="social.name">
+                  <i class="fab" :class="social.icon"></i>
+                </a>
+              </template>
+            </div>
+          </div>
+
+          <!-- Navegación -->
+          <div class="reveal-left" style="transition-delay: 100ms;">
+            <h4 class="font-semibold text-gray-900 dark:text-white mb-4" x-text="t('footerNavigation')"></h4>
+            <nav class="space-y-3" aria-label="Navegación del pie de página">
+              <a href="#inicio" class="block text-gray-600 dark:text-gray-400 hover:text-primary-500 dark:hover:text-primary-400 transition-colors text-sm relative group" x-text="t('inicio')"></a>
+              <a href="#sobre-mi" class="block text-gray-600 dark:text-gray-400 hover:text-primary-500 dark:hover:text-primary-400 transition-colors text-sm relative group" x-text="t('sobreMi')"></a>
+              <a href="#proyectos" class="block text-gray-600 dark:text-gray-400 hover:text-primary-500 dark:hover:text-primary-400 transition-colors text-sm relative group" x-text="t('proyectos')"></a>
+              <a href="#habilidades" class="block text-gray-600 dark:text-gray-400 hover:text-primary-500 dark:hover:text-primary-400 transition-colors text-sm relative group" x-text="t('habilidades')"></a>
+              <a href="#contacto" class="block text-gray-600 dark:text-gray-400 hover:text-primary-500 dark:hover:text-primary-400 transition-colors text-sm relative group" x-text="t('contacto')"></a>
+            </nav>
+          </div>
+
+          <!-- Servicios / Especialidades -->
+          <div class="reveal-left" style="transition-delay: 200ms;">
+            <h4 class="font-semibold text-gray-900 dark:text-white mb-4" x-text="t('footerServices')"></h4>
+            <ul class="space-y-3" role="list">
+              <template x-for="service in footerServices" :key="service">
+                <li class="flex items-center gap-2 text-gray-600 dark:text-gray-400 text-sm group">
+                  <i class="fas fa-check text-primary-500 text-xs"></i>
+                  <span x-text="service"></span>
+                </li>
+              </template>
+            </ul>
+          </div>
+
+          <!-- Newsletter / Contacto rápido -->
+          <div class="reveal-right" style="transition-delay: 100ms;">
+            <h4 class="font-semibold text-gray-900 dark:text-white mb-4" x-text="t('footerNewsletter')"></h4>
+            <p class="text-gray-600 dark:text-gray-400 text-sm mb-4" x-text="t('footerNewsletterDesc')"></p>
+            <form @submit.prevent="subscribeNewsletter" class="flex gap-2" x-data="{ newsletterStatus: '' }">
+              <input type="email" required placeholder="tu@email.com"
+                class="flex-1 px-4 py-2.5 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all text-sm">
+              <button type="submit" class="btn-primary px-4 py-2.5 rounded-xl bg-primary-500 text-white font-semibold text-sm hover:bg-primary-600 transition-colors flex items-center gap-1 magnetic">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
+            <p x-show="newsletterStatus" class="mt-2 text-xs text-green-600 dark:text-green-400" x-text="t('footerNewsletterSuccess')"></p>
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="border-t border-gray-200 dark:border-dark-border my-10"></div>
+
+        <!-- Copyright y legal -->
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+          <p class="text-gray-500 dark:text-gray-400 text-sm">
+            © <span x-text="currentYear"></span> <span x-text="t('footerRights')"></span>
+          </p>
+          <div class="flex items-center gap-6">
+            <a href="#" class="text-gray-500 dark:text-gray-400 hover:text-primary-500 dark:hover:text-primary-400 transition-colors text-sm" x-text="t('footerPrivacy')"></a>
+            <a href="#" class="text-gray-500 dark:text-gray-400 hover:text-primary-500 dark:hover:text-primary-400 transition-colors text-sm" x-text="t('footerTerms')"></a>
+            <a href="#" class="text-gray-500 dark:text-gray-400 hover:text-primary-500 dark:hover:text-primary-400 transition-colors text-sm" x-text="t('footerCookies')"></a>
+          </div>
+        </div>
+
+        <!-- Hecho con -->
+        <div class="mt-8 text-center">
+          <p class="text-gray-500 dark:text-gray-400 text-sm">
+            <span x-text="t('footerMadeWith')"></span>
+            <i class="fas fa-heart text-red-500 mx-1 animate-pulse"></i>
+            <span x-text="t('footerBy')"></span>
+            <span class="font-medium text-primary-500 dark:text-primary-400">Victor</span>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Botón volver arriba -->
+    <button @click="scrollToTop" x-show="showScrollTop" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 transform translate-y-4" x-transition:enter-end="opacity-100 transform translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 transform translate-y-0" x-transition:leave-end="opacity-0 transform translate-y-4"
+      class="fixed bottom-8 right-8 w-12 h-12 rounded-xl bg-primary-500 text-white flex items-center justify-center shadow-lg shadow-primary-500/30 hover:bg-primary-600 hover:shadow-xl hover:shadow-primary-500/40 transition-all duration-300 z-40 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-dark-bg"
+      aria-label="Volver arriba">
+      <i class="fas fa-chevron-up text-xl"></i>
+    </button>
+  </main>
+
+  <script>
+function portfolio() {
+  return {
+    // Estado
+    currentLang: 'es',
+    darkMode: false,
+    mobileMenuOpen: false,
+    loaded: false,
+    showScrollTop: false,
+    submitting: false,
+    formStatus: '',
+    formData: { name: '', email: '', subject: '', message: '' },
+    activeFilter: 'all',
+
+    // Traducciones
+    translations: {
+      es: {
+        inicio: 'Inicio',
+        sobreMi: 'Sobre mí',
+        proyectos: 'Proyectos',
+        habilidades: 'Habilidades',
+        contacto: 'Contacto',
+        heroBadge: 'Desarrollador Full Stack',
+        heroGreeting: 'Hola, soy',
+        heroName: 'Victor',
+        heroTitle: 'Desarrollador Full Stack',
+        heroDescription: 'Creo experiencias web modernas, rápidas y accesibles. Me apasiona escribir código limpio, resolver problemas complejos y aprender tecnologías nuevas.',
+        heroCtaProjects: 'Ver Proyectos',
+        heroCtaContact: 'Contactar',
+        heroBadgeFullstack: 'Full Stack',
+        heroBadgeResponsive: 'Responsive',
+        heroBadgePerformance: 'Performance',
+        heroBadgeSecure: 'Seguro',
+        statsProjects: 'Proyectos',
+        statsExperience: 'Años Exp.',
+        statsClients: 'Clientes',
+        aboutBadge: 'Conóceme',
+        aboutTitle: 'Sobre Mí',
+        aboutSubtitle: 'Desarrollador apasionado por crear soluciones elegantes a problemas complejos',
+        aboutParagraph1: 'Soy un desarrollador Full Stack con experiencia en construir aplicaciones web escalables y mantenibles. Mi enfoque se centra en la calidad del código, la experiencia del usuario y las mejores prácticas de desarrollo.',
+        aboutParagraph2: 'He trabajado con equipos multidisciplinarios en proyectos que van desde startups hasta empresas establecidas, siempre buscando aportar valor técnico y mejorar los procesos de desarrollo.',
+        aboutParagraph3: 'Cuando no estoy programando, disfruto explorando nuevas tecnologías, contribuyendo a open source y compartiendo conocimiento con la comunidad.',
+        aboutLocationLabel: 'Ubicación',
+        aboutLocation: 'Madrid, España',
+        aboutExperienceLabel: 'Experiencia',
+        aboutExperience: '3+ años',
+        aboutRoleLabel: 'Rol actual',
+        aboutRole: 'Full Stack Developer',
+        aboutEmailLabel: 'Email',
+        aboutEmail: 'victor@ejemplo.com',
+        aboutCtaContact: 'Contactar',
+        aboutCtaCV: 'Descargar CV',
+        aboutWhatIDo: '¿Qué hago?',
+        aboutFavoriteStack: 'Stack Favorito',
+        projectsBadge: 'Trabajos Recientes',
+        projectsTitle: 'Proyectos Destacados',
+        projectsSubtitle: 'Una selección de proyectos en los que he trabajado recientemente',
+        projectsLoadMore: 'Cargar más proyectos',
+        projectViewLive: 'Ver demo',
+        projectViewCode: 'Ver código',
+        skillsBadge: 'Tecnologías',
+        skillsTitle: 'Habilidades Técnicas',
+        skillsSubtitle: 'Tecnologías y herramientas que domino para construir productos de calidad',
+        skillsTechnologies: 'tecnologías',
+        skillsCertifications: 'Certificaciones y Cursos',
+        contactBadge: 'Hablemos',
+        contactTitle: 'Contacto',
+        contactSubtitle: '¿Tienes un proyecto en mente? Me encantaría conocerlo y ver cómo puedo ayudarte.',
+        contactInfoTitle: 'Información',
+        contactSocialTitle: 'Redes Sociales',
+        contactAvailabilityTitle: 'Disponible para nuevos proyectos',
+        contactAvailabilityDesc: 'Actualmente aceptando trabajo freelance y oportunidades full-time. Respondo en 24-48h.',
+        contactFormTitle: 'Enviar Mensaje',
+        contactNameLabel: 'Nombre',
+        contactNamePlaceholder: 'Tu nombre',
+        contactEmailLabel: 'Email',
+        contactEmailPlaceholder: 'tu@email.com',
+        contactSubjectLabel: 'Asunto',
+        contactSubjectPlaceholder: 'Selecciona un tema',
+        contactSubjectProject: 'Nuevo Proyecto',
+        contactSubjectCollaboration: 'Colaboración',
+        contactSubjectJob: 'Oportunidad Laboral',
+        contactSubjectOther: 'Otro',
+        contactMessageLabel: 'Mensaje',
+        contactMessagePlaceholder: 'Cuéntame sobre tu proyecto...',
+        contactSubmit: 'Enviar Mensaje',
+        contactSubmitting: 'Enviando...',
+        contactSuccess: '¡Mensaje enviado correctamente! Te responderé pronto.',
+        contactError: 'Error al enviar. Inténtalo de nuevo o escríbeme directamente.',
+        footerDescription: 'Desarrollador Full Stack creando experiencias web modernas y accesibles.',
+        footerNavigation: 'Navegación',
+        footerServices: 'Servicios',
+        footerNewsletter: 'Newsletter',
+        footerNewsletterDesc: 'Recibe actualizaciones sobre mis proyectos y artículos.',
+        footerNewsletterSuccess: '¡Suscrito correctamente!',
+        footerRights: ' Todos los derechos reservados.',
+        footerPrivacy: 'Privacidad',
+        footerTerms: 'Términos',
+        footerCookies: 'Cookies',
+        footerMadeWith: 'Hecho con',
+        footerBy: ' por ',
+      },
+      en: {
+        inicio: 'Home',
+        sobreMi: 'About',
+        proyectos: 'Projects',
+        habilidades: 'Skills',
+        contacto: 'Contact',
+        heroBadge: 'Full Stack Developer',
+        heroGreeting: 'Hi, I\'m',
+        heroName: 'Victor',
+        heroTitle: 'Full Stack Developer',
+        heroDescription: 'I create modern, fast, and accessible web experiences. Passionate about clean code, solving complex problems, and learning new technologies.',
+        heroCtaProjects: 'View Projects',
+        heroCtaContact: 'Get in Touch',
+        heroBadgeFullstack: 'Full Stack',
+        heroBadgeResponsive: 'Responsive',
+        heroBadgePerformance: 'Performance',
+        heroBadgeSecure: 'Secure',
+        statsProjects: 'Projects',
+        statsExperience: 'Years Exp.',
+        statsClients: 'Clients',
+        aboutBadge: 'Get to Know Me',
+        aboutTitle: 'About Me',
+        aboutSubtitle: 'Passionate developer creating elegant solutions to complex problems',
+        aboutParagraph1: 'I\'m a Full Stack Developer with experience building scalable and maintainable web applications. My focus is on code quality, user experience, and development best practices.',
+        aboutParagraph2: 'I\'ve worked with multidisciplinary teams on projects ranging from startups to established companies, always aiming to add technical value and improve development processes.',
+        aboutParagraph3: 'When not coding, I enjoy exploring new technologies, contributing to open source, and sharing knowledge with the community.',
+        aboutLocationLabel: 'Location',
+        aboutLocation: 'Madrid, Spain',
+        aboutExperienceLabel: 'Experience',
+        aboutExperience: '3+ years',
+        aboutRoleLabel: 'Current Role',
+        aboutRole: 'Full Stack Developer',
+        aboutEmailLabel: 'Email',
+        aboutEmail: 'victor@example.com',
+        aboutCtaContact: 'Contact Me',
+        aboutCtaCV: 'Download CV',
+        aboutWhatIDo: 'What I Do',
+        aboutFavoriteStack: 'Favorite Stack',
+        projectsBadge: 'Recent Work',
+        projectsTitle: 'Featured Projects',
+        projectsSubtitle: 'A selection of projects I\'ve worked on recently',
+        projectsLoadMore: 'Load More Projects',
+        projectViewLive: 'View Live',
+        projectViewCode: 'View Code',
+        skillsBadge: 'Technologies',
+        skillsTitle: 'Technical Skills',
+        skillsSubtitle: 'Technologies and tools I master to build quality products',
+        skillsTechnologies: 'technologies',
+        skillsCertifications: 'Certifications & Courses',
+        contactBadge: 'Let\'s Talk',
+        contactTitle: 'Contact',
+        contactSubtitle: 'Have a project in mind? I\'d love to hear about it and see how I can help.',
+        contactInfoTitle: 'Information',
+        contactSocialTitle: 'Social Media',
+        contactAvailabilityTitle: 'Available for New Projects',
+        contactAvailabilityDesc: 'Currently accepting freelance work and full-time opportunities. I respond within 24-48h.',
+        contactFormTitle: 'Send Message',
+        contactNameLabel: 'Name',
+        contactNamePlaceholder: 'Your name',
+        contactEmailLabel: 'Email',
+        contactEmailPlaceholder: 'you@email.com',
+        contactSubjectLabel: 'Subject',
+        contactSubjectPlaceholder: 'Select a topic',
+        contactSubjectProject: 'New Project',
+        contactSubjectCollaboration: 'Collaboration',
+        contactSubjectJob: 'Job Opportunity',
+        contactSubjectOther: 'Other',
+        contactMessageLabel: 'Message',
+        contactMessagePlaceholder: 'Tell me about your project...',
+        contactSubmit: 'Send Message',
+        contactSubmitting: 'Sending...',
+        contactSuccess: 'Message sent successfully! I\'ll get back to you soon.',
+        contactError: 'Error sending. Please try again or email me directly.',
+        footerDescription: 'Full Stack Developer creating modern and accessible web experiences.',
+        footerNavigation: 'Navigation',
+        footerServices: 'Services',
+        footerNewsletter: 'Newsletter',
+        footerNewsletterDesc: 'Get updates on my projects and articles.',
+        footerNewsletterSuccess: 'Successfully subscribed!',
+        footerRights: ' All rights reserved.',
+        footerPrivacy: 'Privacy',
+        footerTerms: 'Terms',
+        footerCookies: 'Cookies',
+        footerMadeWith: 'Made with',
+        footerBy: ' by ',
+      }
+    },
+
+    // Datos
+    stats: { projects: '25+', experience: '3+', clients: '15+' },
+
+    whatIDo: [
+      { title: 'Desarrollo Web', icon: 'fa-code', shortDesc: 'Apps web modernas y escalables', fullDesc: 'Desarrollo de aplicaciones web completas usando React, Vue, Node.js y bases de datos relacionales/no-relacionales.' },
+      { title: 'APIs & Backend', icon: 'fa-server', shortDesc: 'APIs RESTful y GraphQL', fullDesc: 'Diseño e implementación de APIs robustas, autenticación, bases de datos, caching y arquitectura de microservicios.' },
+      { title: 'DevOps & Cloud', icon: 'fa-cloud', shortDesc: 'CI/CD, Docker, AWS/Vercel', fullDesc: 'Configuración de pipelines de despliegue, contenedores, infraestructura como código y monitoreo.' },
+      { title: 'UI/UX & Performance', icon: 'fa-paint-brush', shortDesc: 'Interfaces accesibles y rápidas', fullDesc: 'Diseño de sistemas de diseño, optimización de Core Web Vitals, accesibilidad WCAG y animaciones fluidas.' },
+    ],
+
+    favoriteStack: ['TypeScript', 'React', 'Node.js', 'PostgreSQL', 'Tailwind', 'Docker'],
+    favoriteStackDescriptions: {
+      0: 'TypeScript: Tipado estático para JavaScript que mejora la mantenibilidad y detecta errores en tiempo de desarrollo.',
+      1: 'React: Biblioteca declarativa para construir interfaces de usuario componentes reutilizables y eficientes.',
+      2: 'Node.js: Entorno de ejecución JavaScript en el servidor, ideal para APIs de alto rendimiento.',
+      3: 'PostgreSQL: Base de datos relacional avanzada, robusta y extensible para aplicaciones exigentes.',
+      4: 'Tailwind CSS: Framework utility-first para diseño rápido, consistente y responsive sin salir del HTML.',
+      5: 'Docker: Contenedores ligeros para empaquetar aplicaciones y dependencias de forma portable.',
+    },
+
+    projectFilters: [
+      { value: 'all', label: 'Todos' },
+      { value: 'web', label: 'Web Apps' },
+      { value: 'api', label: 'APIs/Backend' },
+      { value: 'mobile', label: 'Mobile' },
+      { value: 'opensource', label: 'Open Source' },
+    ],
+
+    allProjects: [
+      { id: 1, title: 'E-Commerce Platform', description: 'Plataforma completa de comercio electrónico con carrito, pagos, panel admin y gestión de inventario.', image: 'https://picsum.photos/seed/ecommerce/600/400', tech: ['React', 'Node.js', 'PostgreSQL', 'Stripe', 'Tailwind'], category: 'Web App', type: 'Full Stack', year: '2024', liveUrl: '#', codeUrl: '#' },
+      { id: 2, title: 'Task Management API', description: 'API RESTful para gestión de tareas con autenticación JWT, roles, webhooks y documentación OpenAPI.', image: 'https://picsum.photos/seed/api/600/400', tech: ['Node.js', 'Express', 'TypeScript', 'Prisma', 'JWT'], category: 'API', type: 'Backend', year: '2024', liveUrl: '#', codeUrl: '#' },
+      { id: 3, title: 'Dashboard Analytics', description: 'Dashboard interactivo con gráficos en tiempo real, filtros avanzados y exportación de reportes.', image: 'https://picsum.photos/seed/dashboard/600/400', tech: ['Vue 3', 'Pinia', 'Chart.js', 'Tailwind', 'Vite'], category: 'Web App', type: 'Frontend', year: '2023', liveUrl: '#', codeUrl: '#' },
+      { id: 4, title: 'Mobile App - Fitness', description: 'App móvil multiplataforma para tracking de ejercicios, progreso y comunidad.', image: 'https://picsum.photos/seed/fitness/600/400', tech: ['React Native', 'Expo', 'Firebase', 'TypeScript'], category: 'Mobile', type: 'Mobile', year: '2023', liveUrl: '#', codeUrl: '#' },
+      { id: 5, title: 'Design System Library', description: 'Biblioteca de componentes accesibles, documentada con Storybook y tests visuales.', image: 'https://picsum.photos/seed/designsystem/600/400', tech: ['React', 'TypeScript', 'Storybook', 'Tailwind', 'Testing Library'], category: 'Open Source', type: 'Open Source', year: '2024', liveUrl: '#', codeUrl: '#' },
+      { id: 6, title: 'Real-time Chat App', description: 'Chat en tiempo real con salas, mensajes directos, notificaciones y encriptación.', image: 'https://picsum.photos/seed/chat/600/400', tech: ['Next.js', 'Socket.io', 'Redis', 'PostgreSQL', 'Tailwind'], category: 'Web App', type: 'Full Stack', year: '2023', liveUrl: '#', codeUrl: '#' },
+    ],
+
+    get filteredProjects() {
+      if (this.activeFilter === 'all') return this.allProjects;
+      return this.allProjects.filter(p => p.category.toLowerCase() === this.activeFilter.toLowerCase());
+    },
+
+    skillCategories: [
+      { name: 'Frontend', icon: 'fa-laptop-code', skills: [
+        { name: 'React', level: 95, color: '#61DAFB', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg', fallbackIcon: 'fa-react' },
+        { name: 'Vue.js', level: 90, color: '#42B883', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg', fallbackIcon: 'fa-vuejs' },
+        { name: 'TypeScript', level: 92, color: '#3178C6', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg', fallbackIcon: 'fa-code' },
+        { name: 'Tailwind CSS', level: 95, color: '#06B6D4', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg', fallbackIcon: 'fa-wind' },
+        { name: 'Next.js', level: 88, color: '#000000', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg', fallbackIcon: 'fa-forward' },
+        { name: 'Vite', level: 90, color: '#646CFF', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg', fallbackIcon: 'fa-bolt' },
+      ]},
+      { name: 'Backend', icon: 'fa-server', skills: [
+        { name: 'Node.js', level: 92, color: '#339933', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg', fallbackIcon: 'fa-node-js' },
+        { name: 'Express', level: 90, color: '#000000', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg', fallbackIcon: 'fa-code' },
+        { name: 'PostgreSQL', level: 88, color: '#336791', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg', fallbackIcon: 'fa-database' },
+        { name: 'MongoDB', level: 85, color: '#47A248', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg', fallbackIcon: 'fa-database' },
+        { name: 'Redis', level: 80, color: '#DC382D', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg', fallbackIcon: 'fa-memory' },
+        { name: 'Prisma ORM', level: 88, color: '#2D3748', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg', fallbackIcon: 'fa-layer-group' },
+      ]},
+      { name: 'DevOps & Tools', icon: 'fa-gears', skills: [
+        { name: 'Docker', level: 85, color: '#2496ED', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg', fallbackIcon: 'fa-docker' },
+        { name: 'Git & GitHub', level: 95, color: '#F05032', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg', fallbackIcon: 'fa-git-alt' },
+        { name: 'GitHub Actions', level: 85, color: '#2088FF', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/githubactions/githubactions-original.svg', fallbackIcon: 'fa-play-circle' },
+        { name: 'AWS', level: 75, color: '#FF9900', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original.svg', fallbackIcon: 'fa-cloud' },
+        { name: 'Vercel', level: 90, color: '#000000', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg', fallbackIcon: 'fa-cloud' },
+        { name: 'Linux/Shell', level: 80, color: '#FCC624', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg', fallbackIcon: 'fa-terminal' },
+      ]},
+      { name: 'Testing & Quality', icon: 'fa-check-circle', skills: [
+        { name: 'Jest', level: 88, color: '#C21325', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jest/jest-original.svg', fallbackIcon: 'fa-vial' },
+        { name: 'Vitest', level: 85, color: '#6E9F18', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitest/vitest-original.svg', fallbackIcon: 'fa-vial' },
+        { name: 'Playwright', level: 82, color: '#2EAD33', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/playwright/playwright-original.svg', fallbackIcon: 'fa-play' },
+        { name: 'Testing Library', level: 90, color: '#E33332', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/testinglibrary/testinglibrary-original.svg', fallbackIcon: 'fa-check' },
+        { name: 'ESLint/Prettier', level: 92, color: '#4B32C3', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/eslint/eslint-original.svg', fallbackIcon: 'fa-code-check' },
+        { name: 'Husky', level: 80, color: '#000000', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/husky/husky-original.svg', fallbackIcon: 'fa-hook' },
+      ]},
+    ],
+
+    certifications: [
+      { name: 'AWS Certified Developer', issuer: 'Amazon Web Services', year: '2024', icon: 'fa-certificate' },
+      { name: 'React Advanced Patterns', issuer: 'Frontend Masters', year: '2023', icon: 'fa-graduation-cap' },
+      { name: 'TypeScript Professional', issuer: 'Execute Program', year: '2023', icon: 'fa-award' },
+    ],
+
+    contactInfo: [
+      { label: 'Email', value: 'victor@ejemplo.com', href: 'mailto:victor@ejemplo.com', icon: 'fa-envelope' },
+      { label: 'Ubicación', value: 'Madrid, España', href: 'https://maps.google.com/?q=Madrid,España', icon: 'fa-map-marker-alt' },
+      { label: 'Disponibilidad', value: 'Freelance / Full-time', href: '#contacto', icon: 'fa-clock' },
+    ],
+
+    socialLinks: [
+      { name: 'GitHub', url: 'https://github.com', icon: 'fa-github' },
+      { name: 'LinkedIn', url: 'https://linkedin.com', icon: 'fa-linkedin' },
+      { name: 'Twitter', url: 'https://twitter.com', icon: 'fa-twitter' },
+      { name: 'Email', url: 'mailto:victor@ejemplo.com', icon: 'fa-envelope' },
+    ],
+
+    footerServices: [
+      'Desarrollo Web Full Stack',
+      'APIs REST & GraphQL',
+      'Arquitectura Cloud & DevOps',
+      'Optimización Performance',
+      'Code Reviews & Mentoring',
+      'Consultoría Técnica',
+    ],
+
+    currentYear: new Date().getFullYear(),
+
+    // Métodos
+    t(key) {
+      return this.translations[this.currentLang][key] || key;
+    },
+
+    setLang(lang) {
+      this.currentLang = lang;
+      document.documentElement.lang = lang;
+      localStorage.setItem('lang', lang);
+    },
+
+    toggleTheme() {
+      this.darkMode = !this.darkMode;
+      if (this.darkMode) {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+      }
+    },
+
+    init() {
+      // Restaurar preferencias
+      const savedLang = localStorage.getItem('lang') || 'es';
+      const savedTheme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+      this.setLang(savedLang);
+      this.darkMode = savedTheme === 'dark' || (!savedTheme && prefersDark);
+      if (this.darkMode) document.documentElement.classList.add('dark');
+
+      // Animación de entrada hero
+      setTimeout(() => this.loaded = true, 100);
+
+      // Scroll listener para botón arriba
+      window.addEventListener('scroll', () => {
+        this.showScrollTop = window.scrollY > 300;
+      });
+
+      // Smooth scroll para enlaces internos
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', (e) => {
+          const target = document.querySelector(anchor.getAttribute('href'));
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            this.mobileMenuOpen = false;
+          }
+        });
+      });
+
+      // Intersection Observer para animaciones (reveal classes)
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+      document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+        revealObserver.observe(el);
+      });
+
+      // Magnetic buttons effect
+      document.querySelectorAll('.magnetic').forEach(btn => {
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = 'translate(0, 0)';
+        });
+      });
+
+      // Cursor glow follower (desktop only)
+      if (window.innerWidth > 768) {
+        const glow = document.createElement('div');
+        glow.className = 'cursor-glow';
+        glow.style.opacity = '0';
+        document.body.appendChild(glow);
+
+        let mouseX = 0, mouseY = 0;
+        document.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          glow.style.opacity = '1';
+          glow.style.left = mouseX + 'px';
+          glow.style.top = mouseY + 'px';
+        });
+
+        document.addEventListener('mouseleave', () => {
+          glow.style.opacity = '0';
+        });
+      }
+
+      // Form input focus lines animation
+      document.querySelectorAll('input, textarea, select').forEach(input => {
+        input.addEventListener('focus', () => {
+          const line = input.parentElement.querySelector('[x-ref]');
+          if (line) line.style.width = '100%';
+        });
+        input.addEventListener('blur', () => {
+          const line = input.parentElement.querySelector('[x-ref]');
+          if (line) line.style.width = '0';
+        });
+      });
+    },
+
+    submitForm() {
+      this.submitting = true;
+      this.formStatus = '';
+
+      setTimeout(() => {
+        this.submitting = false;
+        this.formStatus = 'success';
+        this.formData = { name: '', email: '', subject: '', message: '' };
+        setTimeout(() => this.formStatus = '', 5000);
+      }, 1500);
+    },
+
+    scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+
+    subscribeNewsletter() {
+      this.$data.newsletterStatus = 'subscribed';
+      setTimeout(() => this.$data.newsletterStatus = '', 3000);
+    },
+
+    loadMoreProjects() {
+      // Placeholder para carga infinita
+      console.log('Cargar más proyectos...');
+    },
+  };
+}
+  </script>
+</body>
+</html>
