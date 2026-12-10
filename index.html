@@ -767,7 +767,7 @@ body { font-family: var(--font-sans); }
         </div>
 
         <!-- Grid de proyectos -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" x-data="{ projects: filteredProjects }" x-init="projects = filteredProjects">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           <template x-for="(project, index) in filteredProjects" :key="project.id">
             <article class="project-card group relative overflow-hidden rounded-2xl bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border glass shimmer reveal-scale" style="transition-delay: calc(var(--i, 0) * 100ms);" x-bind:style="{ '--i': index }">
               <!-- Imagen del proyecto -->
